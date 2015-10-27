@@ -20,7 +20,7 @@ To install Sikher, first download the .zip archive and unzip it to a location of
 	git clone https://github.com/sikher/sikher.git
 
 ### Mobile & Tablet
-* You will find the `.apk` app file for Android in the `dist/` folder.
+* You can find the latest `.apk` app file for Android in [releases](https://github.com/sikher/sikher/releases).
 * We would recommend you connect your phone to your computer via USB
 * Then save the app file to your phone's memory where you can access it
 * You *may* need to download a file browsing app from the Google Play store so you can access the file
@@ -45,17 +45,16 @@ _Please go to the [Releases](https://github.com/sikher/sikher/releases) page to 
 #### Creating Packages for Windows, Linux and Mac (for Developers)
 
 * Ensure you have done `npm install` in the root of the repository
-* Now use the Terminal command to build to all platforms under the `/dist` folder:
+* Create a folder next to your repo folder with the name `sikher-dist`. E.g. if your repo is at `/home/user/sikher` then create the folder at `/home/user/sikher-dist`, as a sibling to the repo folder
+* Now use the Terminal command to build to all platforms under the `../sikher-dist` folder:
 
-		electron-packager ./ Sikher --platform=all --arch=all --version=0.29.2 --out=./dist/
+		./build
 
 * To create a package for a specific system e.g. linux 64bit use:
 
-		electron-packager ./ Sikher --platform=linux --arch=x64 --version=0.29.2 --out=./dist/
+		./build linux x64
 
-_Please Note: The second argument is the app name i.e. `Sikher`._
-
-_Please take the `--version` number from the [latest releases page for Electron](https://github.com/atom/electron/releases) (just don't include the `v`) :)_
+* To update the Electron version the script builds for, update the ELECTRON variable default in the `build` file. _Please take the `--version` number from the [latest releases page for Electron](https://github.com/atom/electron/releases) (just don't include the `v`) :)_
 
 _[Full instructions here](https://github.com/maxogden/electron-packager)_
 
@@ -89,11 +88,12 @@ _Note: iOS development requires Mac OS X. iOS simulator through the Ionic CLI re
 
 ## Installation
 * Open a Terminal. Download the repo with `git clone https://github.com/sikher/sikher.git`. I highly recommend you keep this in your user's `$HOME` **~** folder
+* Create a folder next to your repo folder with the name `sikher-dist`. E.g. if your repo is at `/home/user/sikher` then create the folder at `/home/user/sikher-dist`, as a sibling to the repo folder
 * `cd` into where you downloaded your repo and run: `ionic platform add android`
 * Now to build the final package for your device do: `ionic build android`
-* Finally, you can run `ionic emulate android` to use the app over an emulator or alternatively plug in your android device via USB and you can test on it directly with `ionic run android`. You can also setup remote debugging if you're using Chrome on your Android device: https://developer.chrome.com/devtools/docs/remote-debugging
+* Finally, you can run `ionic emulate android` to use the app over an emulator or alternatively plug in your android device via USB (recommended!) and you can test on it directly with `ionic run android`. To do this on Ubuntu you may need to setup some udev rules as described here: http://developer.android.com/tools/device.html#developer-device-options. You should also setup remote debugging if you're using Chrome on your Android device: https://developer.chrome.com/devtools/docs/remote-debugging
 * Swap `android` for `ios` to build for the iOS platform
-* If you wish to create a release file use the `--release` flag e.g. `cordova build --release`. Please note that this will also create a new version of the app in the `dist/` folder
+* If you wish to create a release file use the `--release` flag e.g. `cordova build --release`. Please note that this will also create a new version of the app in the `../sikher-dist/` folder
 * Cordova supports many more mobile platforms so if you wish to develop for other platforms see the [Apache Cordova's platform guide](http://cordova.apache.org/docs/en/4.0.0/guide_platforms_index.md.html#Platform%20Guides)
 
 ## Credits
